@@ -25,7 +25,7 @@ The overall lesson can be done in 3.5 hours.
 Solutions for challenges are used in subsequent topics.
 
 A number of example Makefiles, including sample solutions to challenges,
-are in subdirectories of `code` for the corresponding episodes.
+are in subdirectories of `episodes/files/code` for the corresponding episodes.
 
 It can be useful to use two windows during the lesson, one with the terminal
 where you run the `make` commands, the other with the Makefile opened in a text
@@ -54,9 +54,9 @@ correctly, before beginning the session.
 
 ## Code and Data Files
 
-Python scripts to be invoked by Make are in `code/`.
+Python scripts to be invoked by Make are in `episodes/files/code/`.
 
-Data files are in `data/books`.
+Data files are in `episodes/data/books/`.
 
 You can either create a simple Git repository for students to clone
 which contains:
@@ -69,10 +69,10 @@ which contains:
 Or, ask students to download
 [make-lesson.zip][zipfile] from this repository.
 
-To recreate `make-lesson.zip`, run:
+To recreate `episodes/files/make-lesson.zip`, run:
 
 ```bash
-$ make make-lesson.zip
+$ make -f commands.mk make-lesson.zip
 ```
 
 ## Beware of Spaces!
@@ -82,7 +82,7 @@ spaces instead of TABs when indenting actions.
 
 ## Makefile Dependency Images
 
-Some of these pages use images of Makefile dependencies, in the `fig` directory.
+Some of these pages use images of Makefile dependencies, in the `episodes/fig` directory.
 
 These are created using [makefile2graph],
 which is assumed to be in the `PATH`.
@@ -129,10 +129,10 @@ $ which makefile2graph
 To create the image files for the lesson:
 
 ```bash
-$ make diagrams
+$ make -f commands.mk diagrams
 ```
 
-See `commands.mk`'s `diagrams` target.
+See `commands.mk`'s `diagrams` target (and run `make -f commands.mk clean` afterwards to remove the temporary `build/` directory).
 
 ## UnicodeDecodeError troubleshooting
 
@@ -140,16 +140,16 @@ When processing `books/last.txt` with Python 3 and vanilla shell environment on
 Arch Linux the following error has appeared:
 
 ```bash
-$ python wordcount.py books/last.txt last.dat
+$ python countwords.py books/last.txt last.dat
 ```
 
 ```output
 Traceback (most recent call last):
-  File "wordcount.py", line 131, in <module>
+  File "countwords.py", line 131, in <module>
     word_count(input_file, output_file, min_length)
-  File "wordcount.py", line 118, in word_count
+  File "countwords.py", line 118, in word_count
     lines = load_text(input_file)
-  File "wordcount.py", line 14, in load_text
+  File "countwords.py", line 14, in load_text
     lines = input_fd.read().splitlines()
   File "/usr/lib/python3.6/encodings/ascii.py", line 26, in decode
     return codecs.ascii_decode(input, self.errors)[0]
